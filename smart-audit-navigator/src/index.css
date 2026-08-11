@@ -1,0 +1,189 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 148 38% 97%;
+    --foreground: 156 31% 12%;
+    --card: 0 0% 100%;
+    --card-foreground: 156 31% 12%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 156 31% 12%;
+    --primary: 158 77% 20%;
+    --primary-foreground: 150 40% 98%;
+    --secondary: 146 28% 92%;
+    --secondary-foreground: 158 55% 18%;
+    --muted: 148 16% 94%;
+    --muted-foreground: 155 9% 42%;
+    --accent: 151 42% 90%;
+    --accent-foreground: 158 60% 18%;
+    --destructive: 0 72% 49%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 151 18% 86%;
+    --input: 151 18% 84%;
+    --ring: 158 77% 28%;
+    --radius: 0.9rem;
+    color-scheme: light;
+  }
+
+  .dark {
+    --background: 158 28% 7%;
+    --foreground: 144 22% 93%;
+    --card: 158 23% 10%;
+    --card-foreground: 144 22% 93%;
+    --popover: 158 23% 10%;
+    --popover-foreground: 144 22% 93%;
+    --primary: 151 65% 49%;
+    --primary-foreground: 158 35% 8%;
+    --secondary: 157 18% 16%;
+    --secondary-foreground: 144 20% 92%;
+    --muted: 157 17% 14%;
+    --muted-foreground: 150 9% 65%;
+    --accent: 156 24% 18%;
+    --accent-foreground: 144 22% 93%;
+    --destructive: 0 68% 48%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 157 15% 21%;
+    --input: 157 15% 24%;
+    --ring: 151 65% 49%;
+    color-scheme: dark;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply min-h-screen overflow-x-hidden bg-background text-foreground antialiased;
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background-image:
+      radial-gradient(circle at 12% -10%, hsl(151 54% 86% / 0.58), transparent 30rem),
+      linear-gradient(180deg, hsl(var(--background)), hsl(var(--background)));
+  }
+
+  .dark body {
+    background-image:
+      radial-gradient(circle at 12% -10%, hsl(151 45% 22% / 0.4), transparent 30rem),
+      linear-gradient(180deg, hsl(var(--background)), hsl(var(--background)));
+  }
+
+  ::selection {
+    background: hsl(151 55% 75% / 0.6);
+  }
+
+  button,
+  a,
+  input,
+  textarea,
+  select {
+    @apply outline-none;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible {
+    @apply ring-2 ring-ring ring-offset-2 ring-offset-background;
+  }
+}
+
+@layer components {
+  .page-shell {
+    @apply mx-auto w-full max-w-[1540px] px-4 pb-14 pt-5 sm:px-6 lg:px-8;
+  }
+
+  .section-heading {
+    @apply text-lg font-semibold tracking-tight text-foreground;
+  }
+
+  .section-kicker {
+    @apply text-[0.74rem] font-semibold uppercase tracking-[0.16em] text-primary;
+  }
+
+  .muted-copy {
+    @apply text-sm leading-6 text-muted-foreground;
+  }
+
+  .field-label {
+    @apply mb-1.5 block text-[0.78rem] font-semibold text-foreground;
+  }
+
+  .glass-panel {
+    @apply border border-white/60 bg-white/85 shadow-card backdrop-blur-xl dark:border-white/10 dark:bg-card/88;
+  }
+
+  .chart-box {
+    @apply relative min-h-[230px] w-full;
+  }
+
+  .compact-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--border)) transparent;
+  }
+
+  .nav-link {
+    @apply rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground transition hover:bg-accent hover:text-accent-foreground;
+  }
+
+  .nav-link-active {
+    @apply bg-accent text-accent-foreground;
+  }
+
+  .status-dot {
+    @apply inline-block h-2 w-2 rounded-full;
+  }
+}
+
+@keyframes soft-pulse {
+  0%, 100% { opacity: 0.75; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.12); }
+}
+
+.recording-pulse {
+  animation: soft-pulse 1.25s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  body {
+    background: white !important;
+    color: #111827 !important;
+  }
+
+  .no-print,
+  nav,
+  header[data-app-header="true"] {
+    display: none !important;
+  }
+
+  .page-shell {
+    max-width: none !important;
+    padding: 0 !important;
+  }
+
+  .print-card {
+    box-shadow: none !important;
+    break-inside: avoid;
+    border-color: #d1d5db !important;
+  }
+
+  canvas {
+    max-height: 220px !important;
+  }
+}
